@@ -1,0 +1,24 @@
+Project	Id	Source	Target	Evidence	Reference
+Lazy_AMPR 0.0.1	One Shot	One Shot	一键处理	source	E041
+Lazy_AMPR 0.0.1	Batch	Batch	批量处理	source	E041
+Lazy_AMPR 0.0.1	Extract	Extract	解包	source	E041
+Lazy_AMPR 0.0.1	Toml list	Toml list	TOML 配置列表	source	E041
+Lazy_AMPR 0.0.1	Settings	Settings	设置	source	E041
+Lazy_AMPR 0.0.1	Credits	Credits	致谢	source	E041
+Lazy_AMPR 0.0.1	Log	Log	日志	source	E041
+Lazy_AMPR 0.0.1	Appearance	Appearance	外观	source	E041
+Lazy_AMPR 0.0.1	Processing	Processing	处理选项	source	E041
+Lazy_AMPR 0.0.1	Browse…	Browse…	浏览…	source	E041
+Lazy_AMPR 0.0.1	Default output directory	Default output directory	默认输出目录	source	E041
+Lazy_AMPR 0.0.1	LZ4 compression	LZ4 compression	LZ4 压缩等级	source	E041
+Lazy_AMPR 0.0.1	Compression workers	Compression workers	压缩线程数	source	E041
+Lazy_AMPR 0.0.1	LZ4 verification	LZ4 verification	LZ4 校验	source	E041
+Lazy_AMPR 0.0.1	Advanced	Advanced	高级	source	E041
+Lazy_AMPR 0.0.1	TOML profiles folder	TOML profiles folder	TOML 配置目录	source	E041
+Lazy_AMPR 0.0.1	Open folder	Open folder	打开文件夹	source	E041
+Lazy_AMPR 0.0.1	Save settings	Save settings	保存设置	source	E041
+Lazy_AMPR 0.0.1	Unsaved changes	Unsaved changes	有未保存的更改	source	E041
+Lazy_AMPR 0.0.1	Game information	Game information	游戏信息	source	E041
+Lazy_AMPR 0.0.1	Configuration	Configuration	配置	source	E041
+Lazy_AMPR 0.0.1	Ready	Ready	就绪	source	E041
+Lazy_AMPR 0.0.1	Cancel	Cancel	取消	source	E041

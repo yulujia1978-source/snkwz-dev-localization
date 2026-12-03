@@ -1,0 +1,27 @@
+Project	Id	Source	Target	Evidence	Reference
+Piposaru Racer JP	UI-0000	車体別ポイント	各车体积分	static-roundtrip	E073
+Piposaru Racer JP	UI-0001	ロック解除ポイント	解锁积分	static-roundtrip	E073
+Piposaru Racer JP	UI-0003	データロード	读取数据	static-roundtrip	E073
+Piposaru Racer JP	UI-0021	該当データなし	没有相关数据	static-roundtrip	E073
+Piposaru Racer JP	UI-0043	タイムアタック	计时挑战	static-roundtrip	E073
+Piposaru Racer JP	UI-0049	セーブ	保存	static-roundtrip	E073
+Piposaru Racer JP	UI-0066	タイムアタックレコード	计时挑战纪录	static-roundtrip	E073
+Piposaru Racer JP	UI-0095	グランプリポイント	大奖赛积分	static-roundtrip	E073
+Piposaru Racer JP	UI-0096	シェアコースその４	分享赛道4	static-roundtrip	E073
+Piposaru Racer JP	UI-0097	シェアコースその５	分享赛道5	static-roundtrip	E073
+Piposaru Racer JP	UI-0098	試作コースその１	测试赛道1	static-roundtrip	E073
+Piposaru Racer JP	UI-0099	試作コースその２	测试赛道2	static-roundtrip	E073
+Piposaru Racer JP	UI-0101	タイムアタック　リザルト	计时挑战成绩	static-roundtrip	E073
+Piposaru Racer JP	UI-0135	コース	赛道	static-roundtrip	E073
+Piposaru Racer JP	UI-0137	レースタイム	比赛用时	static-roundtrip	E073
+Piposaru Racer JP	UI-0216	決定	确定	static-roundtrip	E073
+Piposaru Racer JP	UI-0259	該当データなし	没有相关数据	static-roundtrip	E073
+Piposaru Racer JP	UI-0260	最新タイム	最新成绩	static-roundtrip	E073
+Piposaru Racer JP	UI-0365	お気に入りの設定です。	设置收藏内容。	static-roundtrip	E073
+Piposaru Racer JP	UI-0476	データを保存する	保存数据	static-roundtrip	E073
+Piposaru Racer JP	UI-0477	データを削除する	删除数据	static-roundtrip	E073
+Piposaru Racer JP	UI-0523	コース	赛道	static-roundtrip	E073
+Piposaru Racer JP	UI-0637	データを保存する	保存数据	static-roundtrip	E073
+Piposaru Racer JP	UI-0638	データを削除する	删除数据	static-roundtrip	E073
+Piposaru Racer JP	UI-1328	ゲームデータ	游戏数据	static-roundtrip	E073
+Piposaru Racer JP	UI-1329	ゴーストデータ	幽灵车数据	static-roundtrip	E073
