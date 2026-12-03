@@ -1,0 +1,1 @@
+These original minimal loop programs and generated ROM files are dedicated to the public domain under CC0 1.0. They contain no commercial game assets or BIOS. They are scanner fixtures, not evidence of successful emulator execution. https://creativecommons.org/publicdomain/zero/1.0/

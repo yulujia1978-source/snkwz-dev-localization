@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SNKWZ AI Studio</title><link rel="stylesheet" href="/assets/style.css">
+<script type="module" src="/assets/studio.js"></script>
+</head>
+<body>
+<aside class="sidebar">
+  <div class="brand"><span class="mark">S</span><div><strong>SNKWZ</strong><small>AI Studio</small></div></div>
+  <button id="new" class="primary">＋ 新建项目</button>
+  <nav><a href="#project">项目设置</a><a href="#preview">成片预览</a><a href="#timeline">镜头时间轴</a><a href="#history">制作记录</a></nav>
+  <div class="sidelabel">我的项目</div><div id="projects"></div>
+  <div id="health"></div>
+</aside>
+<main>
+  <header id="project"><div><div class="eyebrow">游戏解说剪辑</div><h1 id="title">未命名项目</h1></div>
+  <div class="actions"><button id="save">保存项目</button><button id="run" class="primary">开始智能剪辑</button></div></header>
+  <div id="status" role="status" aria-live="polite"></div>
+  <div class="workbench">
+    <section class="panel inputs">
+      <h2>制作素材</h2>
+      <form id="config">
+        <label>项目名称<input name="name" value="未命名项目" required maxlength="150"></label>
+        <label>视频或文件夹路径<textarea name="media" rows="3" placeholder="每行一个本地文件或文件夹的完整路径"></textarea></label>
+        <label>解说文案<textarea name="script" rows="8" placeholder="粘贴你写好的解说词"></textarea></label>
+        <label class="file">从 TXT 或 Markdown 读取<input id="script-file" type="file" accept=".txt,.md,text/plain"></label>
+        <div class="fields"><label>剪辑模板<select name="preset"><option value="review">深度评测 · 横屏</option><option value="action">热血推荐 · 横屏</option><option value="story">剧情解说 · 横屏</option><option value="short">竖屏推荐</option></select></label>
+        <label>匹配策略<select name="match_mode"><option value="mix">智能混剪</option><option value="precise">精确匹配</option><option value="cinema">电影感</option></select></label></div>
+        <details open><summary>配音和混音</summary>
+          <label>配音方式<select name="voice_mode"><option value="edge">Edge TTS</option><option value="recording">使用本人录音</option><option value="local">macOS 系统配音</option></select></label>
+          <div data-voice="edge"><label>Edge 音色<input name="edge_voice" value="zh-CN-YunyangNeural"></label></div>
+          <div data-voice="local" hidden><label>系统音色<input name="local_voice" value="Tingting"></label></div>
+          <div data-voice="edge local"><label>语速偏移 %<input name="rate" type="number" min="-40" max="50" value="0"></label></div>
+          <div data-voice="recording" hidden>
+            <label>录音文件路径<input name="recording" placeholder="/本地路径/配音.wav"></label>
+            <label>已对齐的 SRT 路径<input name="recording_srt" placeholder="留空时使用 faster-whisper 自动对齐"></label>
+            <label>Whisper 模型<input name="whisper_model" value="small"></label>
+          </div>
+          <label>背景音乐路径<input name="music" placeholder="可选，使用你提供的音乐"></label>
+          <div class="fields"><label>游戏原声 %<input name="game_volume" type="number" min="0" max="100" value="25"></label>
+          <label>背景音乐 %<input name="music_volume" type="number" min="0" max="100" value="12"></label></div>
+        </details>
+        <details open><summary>AI 模型</summary>
+          <label>视觉接口地址<input name="vision_url" value="http://127.0.0.1:11434/v1"></label>
+          <label>视觉模型名称<input name="vision_model" value="qwen2.5vl:3b" placeholder="填写已经部署的视觉模型名称"></label>
+          <div class="fields"><label>长镜头切片秒数<input name="window" type="number" min="3" max="30" value="8"></label>
+          <label>每段抽帧数<input name="frames" type="number" min="1" max="5" value="2"></label></div>
+          <details><summary>可选语义向量模型</summary><label>向量接口地址<input name="embedding_url" value="http://127.0.0.1:11434/v1"></label><label>向量模型名称<input name="embedding_model"></label></details>
+          <p class="muted">使用云端视觉接口时会发送关键帧。密钥从启动环境读取。</p>
+        </details>
+        <details><summary>导出设置</summary>
+          <label class="check"><input name="burn_subtitles" type="checkbox" checked> 烧录整句字幕</label>
+          <label class="check"><input name="fades" type="checkbox" checked> 片头片尾淡入淡出</label>
+          <label class="check"><input name="hardware" type="checkbox"> macOS VideoToolbox 编码</label>
+        </details>
+      </form>
+    </section>
+    <div class="workspace">
+      <section id="preview" class="panel stage">
+        <div class="section-head"><h2>成片预览</h2><span id="preview-meta" class="badge">等待成片</span></div>
+        <div id="screen"><div id="empty"><span>▶</span><p>剪辑完成后可在这里播放</p></div><video id="video" controls preload="metadata" hidden></video></div>
+        <div id="downloads" class="actions"></div>
+      </section>
+      <section id="timeline" class="panel">
+        <div class="section-head"><h2>镜头时间轴</h2><button id="recut" disabled>应用替换并导出</button></div>
+        <div id="tracks"></div><div id="shots" class="muted">成片生成后可检查与替换镜头。</div>
+      </section>
+      <section id="history" class="panel"><h2>制作记录</h2><div id="jobs" class="muted">暂无记录</div></section>
+    </div>
+  </div>
+</main>
+</body>
+</html>

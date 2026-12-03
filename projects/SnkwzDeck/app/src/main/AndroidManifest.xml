@@ -1,0 +1,13 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE"/>
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
+    <queries><package android:name="org.ppsspp.ppsspp"/><package android:name="org.ppsspp.ppssppgold"/><package android:name="org.dolphinemu.dolphinemu"/><package android:name="com.github.stenzek.duckstation"/><package android:name="xyz.aethersx2.android"/><package android:name="com.virtualapplications.play"/><package android:name="com.flycast.emulator"/><package android:name="com.retroarch"/><package android:name="com.retroarch.aarch64"/><package android:name="com.retroarch.ra32"/><intent><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent><intent><action android:name="android.intent.action.VIEW"/><data android:mimeType="application/octet-stream"/></intent></queries>
+    <application android:theme="@android:style/Theme.Material.NoActionBar" android:label="SnkwzDeck" android:icon="@drawable/snkwzdeck_icon" android:roundIcon="@drawable/snkwzdeck_icon" android:allowBackup="false" android:supportsRtl="true">
+        <service android:name=".RootInputService" android:exported="false" android:foregroundServiceType="specialUse"><property android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE" android:value="User-enabled rooted gamepad remapping and turbo, limited to launched emulator sessions"/></service>
+        <provider android:name=".RomShareProvider" android:authorities="${applicationId}.roms" android:exported="false" android:grantUriPermissions="true"/>
+        <activity android:name=".MainActivity" android:exported="true">
+            <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
+        </activity>
+    </application>
+</manifest>

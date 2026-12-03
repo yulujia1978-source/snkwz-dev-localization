@@ -1,0 +1,10 @@
+.tools/
+.gradle/
+local.properties
+**/build/
+.idea/
+
+.signing/
+keystore.properties
+macos/.build/
+macos/.swiftpm/

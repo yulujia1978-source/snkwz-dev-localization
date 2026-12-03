@@ -1,0 +1,25 @@
+package io.orbit.launcher;
+import java.io.*;
+import java.util.*;
+import java.nio.charset.StandardCharsets;
+
+public class ArcadeSupportTest {
+    static void check(boolean value){if(!value)throw new AssertionError();}
+    static void equal(Object expected,Object actual){if(!Objects.equals(expected,actual))throw new AssertionError(expected+" != "+actual);}
+    public static void main(String[] args)throws Exception{
+        RomDatabase database=new RomDatabase();database.tsv(new FileInputStream("app/src/main/assets/databases/fbneo.tsv"),"FBNeo");database.tsv(new FileInputStream("app/src/main/assets/databases/mame2003-plus.tsv"),"MAME2003+");database.support.load(new FileInputStream("app/src/main/assets/databases/arcade-support.tsv"),()->{});
+        check(database.support.reason("neogeo.zip","Neo Geo").contains("BIOS"));check(database.support.reason("pgm.7z","FBNeo")!=null);check(database.support.reason("playch10.zip","MAME")!=null);check(database.support.reason("neogeo.zip","GBA")==null);check(database.support.reason("armwara.zip","CPS2")==null);
+        RomScanEngineTest.Memory source=new RomScanEngineTest.Memory();RomScanEngine.Entry root=source.root("SD");source.add(root,RomScanEngineTest.entry("SD/NEOGEO/neogeo.zip"),new byte[]{1});source.add(root,RomScanEngineTest.entry("SD/NEOGEO/mslug.zip"),RomScanEngineTest.zip("own.bin"));source.add(root,RomScanEngineTest.entry("SD/CPS2/armwar.zip"),RomScanEngineTest.zip("own.bin"));source.add(root,RomScanEngineTest.entry("SD/CPS2/armwara.zip"),RomScanEngineTest.zip("own.bin"));source.add(root,RomScanEngineTest.entry("SD/MAME/playch10.zip"),new byte[]{1});source.add(root,RomScanEngineTest.entry("SD/CPS2/chip.bin"),new byte[]{0});source.add(root,RomScanEngineTest.entry("SD/DC/game.chd"),new byte[]{0});source.add(root,RomScanEngineTest.entry("SD/MAME/disk.chd"),new byte[]{0});
+        List<RomScanEngine.Result> results=RomScanEngineTest.scan(source,root,database,"AUTO","1");RomScanEngine.Result bios=RomScanEngineTest.find(results,"neogeo.zip");check(bios.supportOnly&&bios.hidden);equal("neogeo",bios.title);check(RomScanEngineTest.find(results,"playch10.zip").supportOnly);check(!RomScanEngineTest.find(results,"mslug.zip").hidden);check(!RomScanEngineTest.find(results,"armwar.zip").hidden);check(!RomScanEngineTest.find(results,"armwara.zip").hidden);check(RomScanEngineTest.find(results,"chip.bin").supportOnly);check(RomScanEngineTest.find(results,"disk.chd").supportOnly);check(!RomScanEngineTest.find(results,"game.chd").supportOnly);
+        // No bytes from known BIOS packages are read, including stale cached misclassifications.
+        equal(3,source.reads);RomScanEngine.Result wrong=new RomScanEngine.Result();wrong.entry=bios.entry;wrong.platform="MD";wrong.title="neogeo";wrong.evidence="old error";source.put(wrong,PlatformCatalog.VERSION+"|1|AUTO|"+bios.entry.path+"|"+bios.entry.size+"|"+bios.entry.modified);results=RomScanEngineTest.scan(source,root,database,"AUTO","1");check(RomScanEngineTest.find(results,"neogeo.zip").supportOnly);
+        // XML exclusions must be retained instead of silently dropped, while working clones remain games.
+        RomDatabase custom=new RomDatabase();String xml="<datafile><game name='ownbios' isbios='yes'><description>Original BIOS metadata</description></game><machine name='owndevice' isdevice='1'/><game name='ownsupport' runnable='no'/><game name='base'><description>Original primary</description></game><game name='variant' cloneof='base' romof='base'><description>Original playable variant</description></game></datafile>";custom.xml(new ByteArrayInputStream(xml.getBytes(StandardCharsets.UTF_8)),"FBNeo","test DAT");check(custom.support.reason("ownbios.zip","FBNeo")!=null);check(custom.support.reason("owndevice.zip","FBNeo")!=null);check(custom.support.reason("ownsupport.zip","FBNeo")!=null);check(custom.match("variant.zip","FBNeo")!=null);
+        // Shared BIOS dependencies are not a clone family: unrelated Neo Geo covers must not cross-match.
+        ArcadeCoverAliases aliases=new ArcadeCoverAliases(database,new RomScanEngine.Control());check(!aliases.names("mslug.zip").contains("2020bb"));check(!aliases.names("mslug.zip").contains("neogeo"));check(aliases.names("armwara.zip").contains("armwar"));
+        check(ArcadeSupport.blocked(true,false,"FBNeo"));check(!ArcadeSupport.blocked(true,true,"DC"));check(!ArcadeSupport.blocked(false,false,"CPS2"));
+        // Disc references still suppress actual companion tracks while preserving the launch entry.
+        RomScanEngine.Result cue=CoverMatcherTest.game("PS1/main.cue","PS1"),track=CoverMatcherTest.game("PS1/track.bin","PS1");cue.references.add("track.bin");RomScanEngine.group(Arrays.asList(cue,track));check(!cue.hidden&&track.hidden);
+        System.out.println("Support filtering passed: bundled BIOS table, zero BIOS reads/stale cache bypass, raw arcade/CHD companions, working region clones retained, Neo Geo parents remain visible, XML support flags, no BIOS-based cover family conflation, other-platform/manual preservation and disc grouping.");
+    }
+}

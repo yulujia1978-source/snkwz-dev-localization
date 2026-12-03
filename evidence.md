@@ -293,3 +293,33 @@
 ### E073
 
 `piposaru-zh/translations-import.json`
+
+### E074
+
+`app/build.gradle`、`macos/README.md`、`switch/README.md`、`switch/AGENTS.md`
+
+### E075
+
+`SNKWZ-Game-Recorder/SHA256SUMS.txt`、`SNKWZ-Game-Recorder/docs/OPEN-SOURCE.md`、`SNKWZ-Game-Recorder/docs/HARDWARE-TEST.md`
+
+### E076
+
+`video-dedupe-macos/README.md`、`video-dedupe-macos/功能验证.md`、`video-dedupe-macos/tests/`
+
+[独立源码仓库对照提交](https://github.com/yulujia1978-source/snkwz-video-toolkit/tree/d8a7c41)
+
+### E077
+
+`snkwz-ai-studio/README.md`、`snkwz-ai-studio/smoke_test.py`
+
+### E078
+
+`SNKWZ-UI-Studio/docs/LICENSE_REVIEW.md`、`SNKWZ-UI-Studio/docs/TEST_REPORT.md`
+
+### E079
+
+`ChaosSeed-Disc1-Verified-20261124/处理说明.txt`、`ChaosSeed-Disc1-Verified-20261124/python39-compat.patch`
+
+### E080
+
+`ChaosSeed-Disc1-Verified-20261124/runtime-check/运行核对.txt`、`ChaosSeed-Disc1-Verified-20261124/runtime-check/runtime-results.json`

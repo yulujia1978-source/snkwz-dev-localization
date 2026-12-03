@@ -34,7 +34,8 @@
 | Windows x64 宿主测试 | LLVM MinGW 23.1.6 与 Git Bash 执行 C 回归。覆盖 RNNoise 实际推理、两帧对齐、复位、档位、噪声门、压缩、限幅和故障回退。合成噪声的稳态 RMS 相对关闭档变化为轻度 −5.2 dB、标准 −12.0 dB、强力 −26.0 dB，标准加噪声门 −22.5 dB。这些数值适用于该合成样本。 |
 | C 核 ARM64 交叉构建 | 编译并链接出 Windows ABI 的 COFF ARM64 文件，架构通过文件头检查。 |
 | 开发包交接 | 62 个文件在独立临时目录解包后逐字节比对，重新执行降噪与回退测试通过。归档包含离线模型、许可、Mac 上手说明和 SHA-256 清单。替身工具链验证许可写入及签名失败时保留旧包的流程。 |
-| macOS 与目标机 | 待验证。包括 Apple SDK 原生编译和签名、Swift 单元测试、模拟界面及 MP4、GC553G2 的信号与游戏原声、AirPods 采样率变化和 30 分钟音画同步。 |
+| macOS arm64 本机 | 2026-12-03 用 Apple SDK 执行 `swift build`，应用编译和链接通过。编译器报告 SwiftUI `Binding` 的 Sendable 警告。C 降噪和故障回退测试通过，实测主响应延后 960 点。当前 Command Line Tools 缺少 XCTest，`swift test` 停在导入 XCTest。 |
+| 签名与硬件 | 应用包签名、模拟界面及 MP4、GC553G2 的信号与游戏原声、AirPods 采样率变化和 30 分钟音画同步待验证。 |
 
 ## 目标机复测顺序
 

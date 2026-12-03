@@ -1,0 +1,22 @@
+{
+  "name": "snkwz-ui-studio",
+  "version": "0.2.0",
+  "description": "SNKWZ Visual Web Editor",
+  "scripts": {
+    "test": "npm run build && node --test tests/*.test.mjs",
+    "build": "node scripts/build.mjs",
+    "package": "npm run build && node scripts/package.mjs"
+  },
+  "keywords": [],
+  "author": "snkwz",
+  "type": "module",
+  "devDependencies": {
+    "jszip": "3.10.2",
+    "lucide-static": "1.84.0",
+    "pixelmatch": "8.0.0",
+    "playwright": "1.65.1",
+    "pngjs": "7.0.0",
+    "prettier": "3.10.1"
+  },
+  "private": true
+}

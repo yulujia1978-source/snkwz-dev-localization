@@ -1,0 +1,16 @@
+{
+  "fbneo": {
+    "source": "https://github.com/libretro/FBNeo/tree/master/dats",
+    "retrieved": "2026-10-08",
+    "sha256": "0e68e76f797c1d51b195e2463ca7c32f6f31fefcbb566d0c8ad554e858ab154d",
+    "entries": 8393,
+    "scope": "short-name lookup, not ROM-set integrity or emulator compatibility validation"
+  },
+  "mame2003-plus": {
+    "source": "https://github.com/libretro/mame2003-plus-libretro/blob/master/metadata/mame2003-plus.xml",
+    "retrieved": "2026-10-08",
+    "sha256": "9bd04ee46bb6848e29fb96bbdfef4e3399a3bf380366c32074492f056039f0e0",
+    "entries": 5308,
+    "scope": "short-name lookup, not ROM-set integrity or emulator compatibility validation"
+  }
+}

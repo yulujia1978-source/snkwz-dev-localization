@@ -1,0 +1,64 @@
+plugins { id 'com.android.application' }
+
+def releaseKeyProperties = new Properties()
+def releaseKeyFile = rootProject.file('keystore.properties')
+if (releaseKeyFile.exists()) {
+    releaseKeyFile.withInputStream { releaseKeyProperties.load(it) }
+}
+
+android {
+    namespace 'io.orbit.launcher'
+    compileSdk 35
+    defaultConfig { applicationId 'io.orbit.launcher'; minSdk 26; targetSdk 35; versionCode 51; versionName '0.1.50' }
+    signingConfigs {
+        debug {
+            v1SigningEnabled true
+            v2SigningEnabled true
+        }
+        release {
+            v1SigningEnabled true
+            v2SigningEnabled true
+            if (releaseKeyFile.exists()) {
+                storeFile rootProject.file(releaseKeyProperties.getProperty('storeFile'))
+                storePassword releaseKeyProperties.getProperty('storePassword')
+                keyAlias releaseKeyProperties.getProperty('keyAlias')
+                keyPassword releaseKeyProperties.getProperty('keyPassword')
+            }
+        }
+    }
+    buildTypes {
+        debug { signingConfig signingConfigs.debug }
+        release { signingConfig signingConfigs.release }
+    }
+    // Always generate a standalone universal APK, never ABI/density split APKs.
+    splits {
+        abi { enable false }
+        density { enable false }
+    }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+}
+tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
+tasks.matching { it.name == 'validateSigningRelease' }.configureEach {
+    doFirst {
+        if (!releaseKeyFile.exists()) throw new GradleException('Release signing requires local keystore.properties. See README.md.')
+    }
+}
+
+// CSV parsing and collision analysis happen at build time, never on the Android UI thread.
+tasks.register('compileChineseNames', Exec) {
+    workingDir rootProject.projectDir
+    commandLine 'python3', 'tools/build-cn-names.py'
+    inputs.file rootProject.file(rootProject.file('rom-name-cn-master.zip').exists() ? 'rom-name-cn-master.zip' : 'ruanjian/rom-name-cn-master.zip')
+    inputs.file rootProject.file('tools/build-cn-names.py')
+    outputs.files file('src/main/assets/databases/rom-name-cn.sqlite'), file('src/main/assets/databases/rom-name-cn-version.txt'), file('src/main/assets/databases/rom-name-cn-NOTICE.txt'), file('src/main/assets/databases/rom-name-cn-report.json')
+}
+tasks.named('preBuild').configure { dependsOn tasks.named('compileChineseNames') }
+
+// Small static ARM64 Linux input helper, built locally without downloading an NDK.
+tasks.register('compileRootInput', Exec) {
+    workingDir rootProject.projectDir
+    commandLine 'bash', 'tools/build-root-input.sh'
+    inputs.files rootProject.file('app/src/main/native/root_input.c'), rootProject.file('app/src/main/native/root_input_policy.h'), rootProject.file('tools/build-root-input.sh')
+    outputs.file file('src/main/assets/root-input/snkwz-input-arm64')
+}
+tasks.named('preBuild').configure { dependsOn tasks.named('compileRootInput') }

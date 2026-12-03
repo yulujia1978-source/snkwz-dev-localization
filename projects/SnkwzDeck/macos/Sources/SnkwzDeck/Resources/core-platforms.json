@@ -1,0 +1,220 @@
+{
+  "FDS": [
+    "nestopia",
+    "fceumm",
+    "mesen"
+  ],
+  "FC": [
+    "fceumm",
+    "nestopia",
+    "mesen",
+    "quicknes"
+  ],
+  "SFC": [
+    "snes9x",
+    "snes9x2010",
+    "snes9x2005_plus",
+    "snes9x2005",
+    "snes9x2002",
+    "bsnes",
+    "bsnes_hd_beta"
+  ],
+  "MD": [
+    "genesis_plus_gx",
+    "picodrive",
+    "blastem",
+    "genesis_plus_gx_wide"
+  ],
+  "GB": [
+    "gambatte",
+    "sameboy",
+    "mgba"
+  ],
+  "GBC": [
+    "gambatte",
+    "sameboy",
+    "mgba"
+  ],
+  "GBA": [
+    "mgba",
+    "gpsp",
+    "vba_next",
+    "vbam",
+    "vba_m"
+  ],
+  "N64": [
+    "mupen64plus_next",
+    "parallel_n64"
+  ],
+  "NDS": [
+    "melonds",
+    "desmume",
+    "desmume2015"
+  ],
+  "FBNeo": [
+    "fbneo",
+    "mame2003_plus",
+    "mame2003",
+    "mame",
+    "fbalpha",
+    "fbalpha2012"
+  ],
+  "CPS1": [
+    "fbneo",
+    "mame2003_plus",
+    "mame2003",
+    "mame",
+    "fbalpha2012_cps1",
+    "fbalpha2012"
+  ],
+  "CPS2": [
+    "fbneo",
+    "mame2003_plus",
+    "mame2003",
+    "mame",
+    "fbalpha2012_cps2",
+    "fbalpha2012"
+  ],
+  "CPS3": [
+    "fbneo",
+    "mame2003_plus",
+    "mame2003",
+    "mame",
+    "fbalpha2012_cps3",
+    "fbalpha2012"
+  ],
+  "街机": [
+    "fbneo",
+    "mame2003_plus",
+    "mame2003",
+    "mame",
+    "mame2000",
+    "mame2010",
+    "mame2015",
+    "mame2016",
+    "hbmame",
+    "fbalpha",
+    "fbalpha2012",
+    "fbalpha2012_neogeo",
+    "fbalpha2012_cps1",
+    "fbalpha2012_cps2",
+    "fbalpha2012_cps3"
+  ],
+  "Neo Geo": [
+    "fbneo",
+    "mame2003_plus",
+    "mame2003",
+    "mame",
+    "fbalpha2012_neogeo",
+    "fbalpha2012"
+  ],
+  "PCE-CD": [
+    "mednafen_pce_fast",
+    "mednafen_supergrafx"
+  ],
+  "PCE": [
+    "mednafen_pce_fast",
+    "mednafen_supergrafx"
+  ],
+  "SS": [
+    "mednafen_saturn",
+    "yabause",
+    "yabasanshiro"
+  ],
+  "DC": [
+    "flycast"
+  ],
+  "PS1": [
+    "swanstation",
+    "pcsx_rearmed",
+    "mednafen_psx",
+    "mednafen_psx_hw"
+  ],
+  "PS2": [
+    "play"
+  ],
+  "PSP": [
+    "ppsspp"
+  ],
+  "Wii": [
+    "dolphin"
+  ],
+  "GC": [
+    "dolphin"
+  ],
+  "32X": [
+    "picodrive"
+  ],
+  "MAME": [
+    "mame2003_plus",
+    "mame2003",
+    "mame",
+    "mame2000",
+    "mame2010",
+    "mame2015",
+    "mame2016",
+    "hbmame"
+  ],
+  "3DS": [
+    "citra"
+  ],
+  "Mega-CD": [
+    "genesis_plus_gx",
+    "picodrive"
+  ],
+  "SG-1000": [
+    "genesis_plus_gx",
+    "picodrive",
+    "gearsystem"
+  ],
+  "SMS": [
+    "genesis_plus_gx",
+    "picodrive",
+    "gearsystem"
+  ],
+  "GG": [
+    "genesis_plus_gx",
+    "picodrive",
+    "gearsystem"
+  ],
+  "WonderSwan": [
+    "mednafen_wswan"
+  ],
+  "WonderSwan Color": [
+    "mednafen_wswan"
+  ],
+  "Neo Geo Pocket": [
+    "mednafen_ngp"
+  ],
+  "Neo Geo Pocket Color": [
+    "mednafen_ngp"
+  ],
+  "Atari 2600": [
+    "stella"
+  ],
+  "Atari 5200": [
+    "a5200"
+  ],
+  "Atari 7800": [
+    "prosystem"
+  ],
+  "Atari Lynx": [
+    "handy"
+  ],
+  "Atari Jaguar": [
+    "virtualjaguar"
+  ],
+  "3DO": [
+    "opera"
+  ],
+  "DOS": [
+    "dosbox_pure"
+  ],
+  "Amiga": [
+    "puae"
+  ],
+  "MSX": [
+    "bluemsx",
+    "fmsx"
+  ]
+}
