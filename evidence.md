@@ -293,3 +293,23 @@
 ### E073
 
 `piposaru-zh/translations-import.json`
+
+### E074
+
+`knowledge/development/game-recorder.md`
+
+### E075
+
+`SNKWZ-OpenBOR-PS5/docs/PS5-TITLE.md`
+
+### E076
+
+`SNKWZ-Retro-PS5/build/handoff-title-ea9529d2/clean-rebuild.log`
+
+### E077
+
+`SNKWZ-Retro-PS5/build/handoff-title-ea9529d2/archive-verification-r2.log`
+
+### E078
+
+`.tools/prospero-source-archive.py`

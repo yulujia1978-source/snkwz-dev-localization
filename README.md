@@ -7,6 +7,7 @@
 | 工作区约定与经验更新 | [AGENTS.md](AGENTS.md) |
 | 项目盘点、构建、回归和兼容性 | [开发知识库](knowledge/development/README.md) |
 | 界面与游戏汉化、字体、编码和回填 | [汉化知识库](knowledge/localization/README.md) |
+| 失败路线、复现条件、已验证修复及复验规则 | [开发失败经验](knowledge/development/failures/INDEX.md) · [汉化失败经验](knowledge/localization/failures/INDEX.md) |
 | 成熟开源依赖、源码与固定版本 | [工具索引](tools/README.md) |
 | 可复用代码、脚本及验证入口 | [脚本索引](scripts/README.md) |
 | 69 条汉化术语示例 | [词库](dictionary/README.md) |
