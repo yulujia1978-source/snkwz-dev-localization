@@ -2,13 +2,11 @@
 
 | 项目或目录 | 已有证据及覆盖范围 |
 | --- | --- |
-| SNKWZ Game Recorder V0.1 | macOS 原生游戏采集、统一时钟和离线 RNNoise。Mac 开发包已按包内 SHA-256 清单校验并展开为独立工程。已知硬件验收范围见开发经验和源包内报告。[开发经验](../../macos-game-capture-rnnoise.md) · [源码证据（E075）](../../evidence.md#e075) |
-| SnkwzDeck Android、macOS 与 Switch | 本机 `app/build.gradle` 声明 Android 0.1.50。macOS 源码在 `macos/Sources/`，Switch 源码在 `switch/source/`，根目录 README 记有 macOS 0.2.5、Switch 0.2.1。三端共享部分设计和资料，各自维护构建、启动行为和实机验收记录。[项目说明（E012）](../../evidence.md#e012) · [本机入口（E074）](../../evidence.md#e074) |
-| 视频去重 macOS | `video-dedupe-macos/` 的 README 记录到 1.0.19。独立源码仓库在 `d8a7c41` 的 README 记录 1.0.15。指定路径下核对 35 个同路径文件，21 个字节一致，14 个不同。差异包括目录队列、界面状态、服务端及测试。工作区保留两个版本作为后续审阅基线。[源码与验证（E076）](../../evidence.md#e076) |
-| SNKWZ AI Studio | 本机有 `pipeline.py`、`server.py`、`web/` 和冒烟入口。录像分析、镜头替换和导出复用阶段产物。正式长录素材与 Windows 实机验收仍待补充。[源码与验证（E077）](../../evidence.md#e077) |
+| SNKWZ Game Recorder V0.1 | macOS 原生游戏采集、统一时钟和离线 RNNoise。Windows 合成音频回归通过，C 核通过 ARM64 交叉构建，macOS 原生及硬件待验。[开发经验](macos-game-capture-rnnoise.md) |
+| SnkwzDeck Android，根目录及 app/ | 原生 Java 横屏启动器，源码含主界面、卡片和控制逻辑。README 固定 JDK 17、SDK 35、Gradle 8.9、AGP 8.7.3，releases/ 有 0.1.1 至 0.1.10 调试包与 0.1.8、0.1.9 预览。真实掌机和各模拟器 URI 接收能力待逐个验证。[构建及手测（E012）](../../evidence.md#e012) |
 | SNKWZ-Retro-PS5 v0.2.0 | Windows 宿主四核两轮，十槽存读档、资源释放、归档、中文路径和 GBA SRAM 通过。PS5 ELF 和独立标题结构已检，目标机待验。[测试报告（E002）](../../evidence.md#e002) |
 | SNKWZ-OpenBOR-PS5 | OpenBOR 7533 引擎、诊断 ELF、简体中文和双语版本已编译。UTF-8 和配置回归为 Windows；PS5 13.60、USB 与实体控制器待验。[测试报告（E001）](../../evidence.md#e001) |
-| SNKWZ-UI-Studio | MV3 实时编辑、静态工作区、ZIP／HTML 导出再运行、390 px 响应视口已在 Chrome 验证。海报功能有独立的 OCR、图层和高保真修复记录。本机 `v4-integration` 的 `28928a5` 在 `e396582` 基线上加入多页工作区和导出。2026-11-30 的 Chrome 报告覆盖 3 条端到端用例，任意系统路径授权和物理拖动待人工验证。[网页验收（E007）](../../evidence.md#e007) · [海报复测（E013）](../../evidence.md#e013) · [许可核查（E078）](../../evidence.md#e078) |
+| SNKWZ-UI-Studio | MV3 实时编辑、静态工作区、ZIP／HTML 导出再运行、390 px 响应视口已在 Chrome 验证。海报功能有独立的 OCR、图层和高保真修复记录。[网页验收（E007）](../../evidence.md#e007) · [海报复测（E013）](../../evidence.md#e013) |
 | SNKWZ-Poster-Editor | Windows CPU 桌面 Chrome 验证 OCR、文字图层、样式保留、PSD/PNG、工程恢复。原图和样例边界详见报告。[测试报告（E009）](../../evidence.md#e009) |
 | 公众号排版工具 | wechat-mp-html-personal 为开发目录，releases/snkwz-typesetting-tool-v0.5.25-github 是交付快照。两份有 浏览器测试入口，功能文档有光标保留、唯一正文定位与恢复。实际账号草稿、手机预览待验证。[源码说明（E014）](../../evidence.md#e014) · [交付版说明（E015）](../../evidence.md#e015) |
 | PS4Mount 保留原名 | ps4mount-preserve-names 为源码，PS4Mount-0.7.3-preserve-names 为 ELF、源码 ZIP 和哈希；记录 89 项文件操作与 156 项核心单测通过。PS5 挂载与启动待测。[验证及构建（E004）](../../evidence.md#e004) |

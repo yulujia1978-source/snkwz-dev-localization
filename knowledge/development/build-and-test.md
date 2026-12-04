@@ -17,8 +17,3 @@
 - UI Studio 使用真实 DOM 和增量事务、手势结束时提交，IndexedDB 一次保存项目内容与历史。对活页面用独立 Chromium 临时配置验收真实 MV3 动作，导出 ZIP 和单 HTML 必须经 HTTP 重开，再测原交互和未编辑区域的像素差。[网页验收（E007）](../../evidence.md#e007) · [实现参考（E008）](../../evidence.md#e008)
 - Poster Editor 用 RapidOCR / PP-OCRv5 和 Fabric 编辑。识别证据用原图坐标。框选碎裂时用原识别器读整行，区分文字边缘与可修改区域。样式使用已知字形及局部估算。回归同时检查遮罩外像素、工作区重开、导出合成和 PSD 独立层。PSD 使用 psd-tools 读取验证，Photoshop GUI 范围仍待测。[海报测试报告（E009）](../../evidence.md#e009)
 - GUI 交付保留源码和产物分层。Lazy_AMPR 有 Python 3.12 与 PyInstaller 的 Windows 流程，Linux AppImage 使用原生 Linux 构建；文件夹处理与 OSFMount 挂载分别看平台支持。中文包验收见 [汉化报告（E010）](../../evidence.md#e010) · [构建说明（E011）](../../evidence.md#e011)。
-
-## 本地媒体工具的任务回归
-
-- 工作队列分别验证文件可读、元数据稳定、任务调度、临时成品写入和最终保存。输出目录可位于输入目录下时，以已保存成品的规范路径排除回流。完成或清理任务后保留历史与排除记录，重启后复测目录扫描。界面只在卡片展开时构建历史，批量读取文件元数据设并发上限，编码队列保留串行。2026-12-03 在本机 macOS arm64 重跑 `auto-queue-ui.test.cjs`、`output-directory.test.cjs`、`auto-queue-manager.test.cjs`，17 项通过。[视频工具（E076）](../../evidence.md#e076)
-- 长视频先用短样本做完整剪辑。先用合成镜头和测试视觉接口验转场、缓存、镜头替换及解码，再换真实模型检查语义质量。缓存沿用相同输入、模型与抽帧设置。模型、依赖和任务数据可单独准备，源码仓库保留依赖声明和测试入口。[AI Studio（E077）](../../evidence.md#e077)
