@@ -5,3 +5,4 @@
 - Chrome、Edge、MV3、OCR、PSD、CPU 分层 → [开发与验收](build-and-test.md) · [网页与海报失败](failures/web-and-imaging.md)
 - Android URI、Gradle、项目版本 → [项目与证据](projects.md) · [宿主及跨平台失败](failures/host-platforms.md)
 - 需要按版本、关键字或症状定位时查 [失败索引](failures/INDEX.md)。
+- 公众号排版、微信素材、MV3、素材预览 → [排版素材库开发经验](snkwz-wechat-materials.md)。
