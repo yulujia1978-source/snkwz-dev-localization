@@ -7,3 +7,4 @@
 - 需要按版本、关键字或症状定位时查 [失败索引](failures/INDEX.md)。
 - 公众号排版、微信素材、MV3、素材预览 → [排版素材库开发经验](snkwz-wechat-materials.md)。
 - Windows 清理、WPF、NTFS 空间计量、回收站 → [便携清理工具的验证经验](windows-cleaner.md)。
+- PS5 播放器、HLS 跳转、公众号 GIF → [12 月 12 日开发与验证](development-2026-12-12.md)。
